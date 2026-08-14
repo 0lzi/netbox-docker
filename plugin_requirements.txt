@@ -1,0 +1,2 @@
+netbox-reorder-rack==1.1.4
+netbox-topology-views==4.5.1
