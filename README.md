@@ -2,6 +2,11 @@
 
 This repo is to build custom Netbox container with plugins.
 
+## Plugins
+
+- [netbox-reorder-rack](https://github.com/netbox-community/netbox-reorder-rack)
+- [netbox-topology-views](https://github.com/netbox-community/netbox-topology-views)
+
 ## Usage
 
 _Updating netbox_
@@ -24,5 +29,5 @@ source .envrc
 docker build --pull --build-arg NETBOX_VERSION="$NETBOX_VERSION" -t "netbox:v$NETBOX_VERSION-custom-plugins" .
 # Test plugins worked
 docker run --rm -e SECRET_KEY="SECRET_KEY" "netbox:v$NETBOX_VERSION-custom-plugins" python /opt/netbox/netbox/manage.py check
-docker push ghcr.io/OWNER/IMAGE_NAME:TAG to
-``````
+docker push ghcr.io/OWNER/IMAGE_NAME:TAG
+```
