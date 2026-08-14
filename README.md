@@ -19,7 +19,7 @@ In the `plugin_requirements.txt` increment the version of the plugin you want to
 
 _Adding new Plugins_
 
-You need to add you pip package in the `plugin_requirements.txt`
+You need to add you pip package in the `plugin_requirements.txt` and update `configuration/plugins.py`
 
 _Building localy_
 
