@@ -19,15 +19,24 @@ In the `plugin_requirements.txt` increment the version of the plugin you want to
 
 _Adding new Plugins_
 
-You need to add you pip package in the `plugin_requirements.txt
+You need to add you pip package in the `plugin_requirements.txt`
 
 _Building localy_
 
 ```
-docker login -u USE --password github_personal_access_token ghcr.io
+docker login -u USERNAME --password github_personal_access_token ghcr.io
 source .envrc
 docker build --pull --build-arg NETBOX_VERSION="$NETBOX_VERSION" -t "netbox:v$NETBOX_VERSION-custom-plugins" .
 # Test plugins worked
 docker run --rm -e SECRET_KEY="SECRET_KEY" "netbox:v$NETBOX_VERSION-custom-plugins" python /opt/netbox/netbox/manage.py check
 docker push ghcr.io/OWNER/IMAGE_NAME:TAG
+```
+
+then when you want to use the image in your docker compose or Ansible.
+
+```
+service:
+  netbox:
+    image: ghcr.io/OWNER/IMAGE_NAME:TAG
+...
 ```
